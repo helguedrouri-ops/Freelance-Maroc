@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freelance Maroc - Plateforme des Freelances au Maroc</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar"></nav>
+
+    <!-- Page Home -->
+    <div id="homePage" class="page active">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>🔥 Trouvez votre prochaine mission Tech</h1>
+                <p>Connectez-vous avec les meilleures startups marocaines et développez votre carrière freelance</p>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">500+</div>
+                        <div class="hero-stat-label">Freelances</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">200+</div>
+                        <div class="hero-stat-label">Startups</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">1000+</div>
+                        <div class="hero-stat-label">Missions</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="search-section">
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" class="search-input" placeholder="🔍 Rechercher par titre, compétences ou description...">
+                    <button class="search-btn" onclick="searchJobs()">Rechercher</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="section-title">
+                <h2>Catégories populaires</h2>
+                <p>Trouvez la mission qui correspond à vos compétences</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card" onclick="filterByCategory('Développement Web')">
+                    <div class="category-icon">💻</div>
+                    <div class="category-name">Dev Web</div>
+                </div>
+                <div class="category-card" onclick="filterByCategory('Mobile')">
+                    <div class="category-icon">📱</div>
+                    <div class="category-name">Mobile</div>
+                </div>
+                <div class="category-card" onclick="filterByCategory('UI/UX')">
+                    <div class="category-icon">🎨</div>
+                    <div class="category-name">UI/UX Design</div>
+                </div>
+                <div class="category-card" onclick="filterByCategory('Data')">
+                    <div class="category-icon">📊</div>
+                    <div class="category-name">Data Science</div>
+                </div>
+                <div class="category-card" onclick="filterByCategory('Marketing')">
+                    <div class="category-icon">📢</div>
+                    <div class="category-name">Marketing</div>
+                </div>
+            </div>
+
+            <div class="layout-grid">
+                <aside class="filters-sidebar">
+                    <h3 style="margin-bottom: 1.5rem;">🔍 Filtres avancés</h3>
+                    <div class="filter-group">
+                        <label class="filter-label">Compétences</label>
+                        <input type="text" id="skillFilter" class="filter-input" placeholder="React, PHP, Laravel...">
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Ville</label>
+                        <input type="text" id="locationFilter" class="filter-input" placeholder="Casablanca, Rabat, Tanger...">
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Budget min (DH)</label>
+                        <input type="number" id="budgetFilter" class="filter-input" placeholder="Budget minimum">
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Type de mission</label>
+                        <select id="typeFilter" class="filter-input">
+                            <option value="">Tous</option>
+                            <option value="full-time">Full Time</option>
+                            <option value="part-time">Part Time</option>
+                            <option value="remote">Remote</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Trier par</label>
+                        <select id="sortFilter" class="filter-input" onchange="searchJobs()">
+                            <option value="date">Date (récent)</option>
+                            <option value="budget_asc">Budget (croissant)</option>
+                            <option value="budget_desc">Budget (décroissant)</option>
+                        </select>
+                    </div>
+                    <button class="clear-filters" onclick="clearFilters()">Effacer les filtres</button>
+                </aside>
+                <main>
+                    <div id="jobsList">
+                        <div class="text-center" style="padding: 3rem;">
+                            <div class="spinner"></div>
+                            <p style="margin-top: 1rem;">Chargement des missions...</p>
+                        </div>
+                    </div>
+                    <div id="pagination" class="pagination"></div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Login/Register -->
+    <div id="loginPage" class="page">
+        <div class="form-container">
+            <div class="logo" style="justify-content: center; margin-bottom: 1rem; cursor: pointer;" onclick="showPage('home')">
+                <div class="logo-icon">🇲🇦</div>
+                <div class="logo-text">
+                    <h1>Freelance Maroc</h1>
+                    <span>Plateforme #1 au Maroc</span>
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 1rem; margin: 1.5rem 0;">
+                <button id="loginTab" class="btn btn-primary" style="flex: 1;" onclick="showLoginForm()">Connexion</button>
+                <button id="registerTab" class="btn btn-outline" style="flex: 1;" onclick="showRegisterForm()">Inscription</button>
+            </div>
+            
+            <div id="loginFormDiv">
+                <h2 class="form-title">Bienvenue 👋</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" id="loginEmail" class="form-input" placeholder="exemple@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Mot de passe</label>
+                        <input type="password" id="loginPassword" class="form-input" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Se connecter</button>
+                </form>
+            </div>
+            
+            <div id="registerFormDiv" style="display: none;">
+                <h2 class="form-title">Créez votre compte 🚀</h2>
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label class="form-label">Nom complet</label>
+                        <input type="text" id="regName" class="form-input" placeholder="Votre nom" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" id="regEmail" class="form-input" placeholder="exemple@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Mot de passe</label>
+                        <input type="password" id="regPassword" class="form-input" placeholder="••••••••" required>
+                    </div>
+                    
+                    <div class="role-selector">
+                        <label class="role-option selected" onclick="selectRole('freelancer')">
+                            <input type="radio" name="role" value="freelancer" checked> 💼 Freelance
+                        </label>
+                        <label class="role-option" onclick="selectRole('recruiter')">
+                            <input type="radio" name="role" value="recruiter"> 🏢 Recruteur
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">S'inscrire</button>
+                </form>
+            </div>
+            
+            <div id="loginMessage" style="margin-top: 1.5rem;"></div>
+        </div>
+    </div>
+
+    <!-- Page Dashboard -->
+    <div id="dashboardPage" class="page">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h1>📊 Tableau de bord</h1>
+                <button class="btn btn-outline" onclick="exportApplications()">📥 Exporter CSV</button>
+            </div>
+            <div id="dashboardContent">
+                <div class="text-center">
+                    <div class="spinner"></div>
+                    <p>Chargement...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Post Job -->
+    <div id="postJobPage" class="page">
+        <div class="container">
+            <div class="form-container" style="max-width: 700px;">
+                <h2 class="form-title">📢 Publier une mission</h2>
+                <form onsubmit="handlePostJob(event)">
+                    <div class="form-group">
+                        <label class="form-label">Titre de la mission *</label>
+                        <input type="text" id="jobTitle" class="form-input" placeholder="ex: Développeur React Senior" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Description *</label>
+                        <textarea id="jobDescription" class="form-textarea" placeholder="Décrivez la mission, les objectifs, le stack technique..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Compétences requises *</label>
+                        <input type="text" id="jobSkills" class="form-input" placeholder="React, Node.js, MongoDB" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Budget (DH)</label>
+                        <div style="display: flex; gap: 1rem;">
+                            <input type="number" id="budgetMin" class="form-input" placeholder="Min">
+                            <input type="number" id="budgetMax" class="form-input" placeholder="Max">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Localisation</label>
+                        <input type="text" id="jobLocation" class="form-input" placeholder="Casablanca / Remote">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Durée</label>
+                        <input type="text" id="jobDuration" class="form-input" placeholder="3 mois / Freelance">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Publier la mission</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Profile -->
+    <div id="profilePage" class="page">
+        <div class="container">
+            <div class="form-container" style="max-width: 700px;">
+                <h2 class="form-title">👤 Mon Profile</h2>
+                <form onsubmit="handleUpdateProfile(event)">
+                    <div class="form-group">
+                        <label class="form-label">Nom complet</label>
+                        <input type="text" id="profileName" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" id="profileEmail" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Compétences</label>
+                        <input type="text" id="profileSkills" class="form-input" placeholder="React, PHP, Laravel, MySQL">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Années d'expérience</label>
+                        <input type="number" id="profileExperience" class="form-input" placeholder="0">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tarif horaire (DH)</label>
+                        <input type="number" id="profileRate" class="form-input" placeholder="200">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Bio / Présentation</label>
+                        <textarea id="profileBio" class="form-textarea" placeholder="Présentez-vous..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Téléphone</label>
+                        <input type="tel" id="profilePhone" class="form-input" placeholder="06xxxxxxxx">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Ville</label>
+                        <input type="text" id="profileLocation" class="form-input" placeholder="Casablanca, Rabat...">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Mettre à jour</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Lettre de Motivation -->
+    <div id="motivationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📝 Lettre de motivation</h3>
+                <span class="modal-close" onclick="closeMotivationModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Pour postuler à la mission : <strong id="modalJobTitle"></strong></p>
+                <textarea id="motivationLetter" class="form-textarea" placeholder="Dites-nous pourquoi vous êtes le candidat idéal pour cette mission..."></textarea>
+                <div class="modal-footer">
+                    <button class="btn btn-outline" onclick="closeMotivationModal()">Annuler</button>
+                    <button class="btn btn-primary" id="submitApplicationBtn" onclick="submitApplication()">Envoyer ma candidature</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+</body>
+</html>
